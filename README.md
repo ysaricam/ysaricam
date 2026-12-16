@@ -8,23 +8,29 @@
 
 ## About
 
-I design and build maintainable backend systems with **.NET** and **PostgreSQL**, emphasizing clear bounded contexts, transactional consistency, automated architecture/integration testing, and production-ready Docker deployments.
+I design and build production-ready backend systems with **.NET** and **PostgreSQL**, emphasizing clear bounded contexts, transactional & ledger integrity, automated architecture/integration testing, and containerized VPS deployments with Docker Compose and Caddy.
 
 - **Architecture:** Modular Monolith, Domain-Driven Design (DDD), Clean Architecture, CQRS, Transactional Outbox
-- **Data Access:** PostgreSQL, Entity Framework Core (write models), Dapper (read queries), DbUp SQL migrations
-- **Quality & Ops:** Unit, Integration & Architecture Testing (xUnit, NUnit, Testcontainers, NetArchTest), Docker Compose, Caddy
+- **Data & Reliability:** PostgreSQL, Entity Framework Core, Dapper, DbUp SQL migrations, immutable ledgers, automated backup/restore invariants
+- **Quality & Ops:** xUnit, NUnit, Testcontainers, NetArchTest, Docker Compose, Caddy (Auto-HTTPS), GitHub Actions
 
 ---
 
 ## Featured Projects
 
+### [Duorbit (ECHO)](https://github.com/ysaricam/Duorbit) & [Duorbit-Backend](https://github.com/ysaricam/Duorbit-Backend)
+**.NET 10 Modular Monolith Backend + Cross-Platform Flutter Puzzle Game**
+
+A full-stack mobile puzzle game featuring a deterministic 1,000-level campaign, reactive mascot (`PIKO`), multi-language localization, and a production **.NET 10 / PostgreSQL** backend.
+- **Backend ([`Duorbit-Backend`](https://github.com/ysaricam/Duorbit-Backend)):** Modular monolith with `Identity` (Apple/Google OIDC JWKS verification, RSA-signed sessions), `Wallet` (immutable hint ledger with atomic grant/spend guarantees), server-verified rewarded ads (Google SSV), Razor admin panel, disaster-recovery backup/restore test suite, and Docker Compose + Caddy deployment.
+- **Mobile Client ([`Duorbit`](https://github.com/ysaricam/Duorbit)):** Cross-platform Flutter app (iOS & Android) with offline-first deterministic puzzle engine, optional native authentication, secure credential storage, and automated level verification tooling.
+
 ### [LexiLink](https://github.com/ysaricam/LexiLink)
-**.NET 10 Modular Monolith + DDD + Cross-Platform Flutter Game**
+**.NET 10 Modular Monolith + DDD + Cross-Platform Flutter Word-Graph Game**
 
 A word-graph puzzle game backed by a 5-module .NET 10 Modular Monolith (`Games`, `Players`, `Stats`, `Energy`, `Quests`) and a Flutter mobile/admin client.
-- Enforces strict module boundaries with synchronous cross-module gateways (`IEnergyGuard`), asynchronous integration events (`PlayerRegisteredIntegrationEvent`, `QuestClaimedIntegrationEvent`), and `NetArchTest` rules.
-- Combines **EF Core 10** and **Dapper** over **PostgreSQL 17** with **DbUp** SQL migrations, **MediatR**, **Autofac**, **FluentValidation**, **Quartz.NET**, **Serilog**, and **Scalar OpenAPI**.
-- Packaged for single-VPS production deployment using **Docker Compose** (multi-stage .NET 10 image + one-shot DbUp migrator + **Caddy** auto-HTTPS).
+- Enforces strict module boundaries with synchronous cross-module gateways (`IEnergyGuard`), asynchronous integration events (`PlayerRegisteredIntegrationEvent`, `QuestClaimedIntegrationEvent`), and `NetArchTest` architecture rules.
+- Combines **EF Core 10** and **Dapper** over **PostgreSQL 17** with **DbUp** SQL migrations, **MediatR**, **Autofac**, **FluentValidation**, **Quartz.NET**, **Serilog**, **Scalar OpenAPI**, and Docker Compose + Caddy deployment.
 
 ### [TrafficFineManagement](https://github.com/ysaricam/TrafficFineManagement)
 **.NET 10 Modular Monolith for Fleet & Multi-Stage Fine Approval Workflows** — **[Live Demo](https://traffic.wordlope.com/login)**
@@ -35,24 +41,12 @@ A fleet, driver assignment, and traffic fine approval platform split into `Users
 
 ---
 
-## Architecture & DDD Explorations
-
-| Repository | Focus | Stack |
-| --- | --- | --- |
-| [TeacherPanel](https://github.com/ysaricam/TeacherPanel) | Clean Architecture MVC with lightweight SQL data access | .NET 9, ASP.NET Core MVC, Dapper, PostgreSQL (`Npgsql`) |
-| [ShopApp_EfCore-Dapper](https://github.com/ysaricam/ShopApp_EfCore-Dapper) | Hybrid EF Core + Dapper domain & layered architecture | .NET 9, DDD (`Entities`, `ValueObjects`, `Events`), PostgreSQL |
-| [ECommerce](https://github.com/ysaricam/ECommerce) | E-commerce domain modeling with value objects & invariants | .NET 8, Clean Architecture, EF Core, Swagger / OpenAPI |
-| [WareHouse](https://github.com/ysaricam/WareHouse) | Inventory value object modeling (`Money`, `Quantity`, `Sku`, `Address`) | .NET 8, Clean Architecture, ASP.NET Core Web API |
-| [C-Model-Property-Patterns](https://github.com/ysaricam/C-Model-Property-Patterns) | C# encapsulation patterns (`BackingField` vs. `Immutable` models) | C#, .NET, Benchmarks & Tests |
-
----
-
 ## Tech Stack
 
 | Category | Technologies |
 | --- | --- |
 | **Languages** | C#, SQL, Dart |
-| **Backend & Frameworks** | .NET 10 / 9 / 8, ASP.NET Core (Minimal APIs, Web API, MVC), MediatR, Autofac, FluentValidation, Quartz.NET, Serilog, Scalar / OpenAPI |
+| **Backend & Frameworks** | .NET 10 / 9 / 8, ASP.NET Core (Minimal APIs, Web API, MVC, Razor), MediatR, Autofac, FluentValidation, Quartz.NET, Serilog, Scalar / OpenAPI |
 | **Data & Persistence** | PostgreSQL, Entity Framework Core, Dapper, DbUp |
 | **Testing & Architecture** | xUnit, NUnit, Testcontainers, FluentAssertions, NSubstitute, NetArchTest |
 | **Infrastructure & Client** | Docker, Docker Compose, Caddy, GitHub Actions, Flutter (BLoC, GoRouter) |
